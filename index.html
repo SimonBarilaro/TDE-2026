@@ -1025,53 +1025,63 @@ window.__bikeReady=true;
 }
 </script>
 <!-- ================= MÚSICA DE FONDO ================= -->
-<audio id="musica" src="assets/Musica/audio-1.mp3" loop preload="auto"></audio>
+<audio id="musica" src="assets/Musica/audio-1.mp3" loop preload="auto" playsinline></audio>
+<button id="btnSonido" aria-label="Activar o silenciar la música" title="Música">🔇</button>
+<style>
+  #btnSonido{position:fixed;z-index:10;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(14px,env(safe-area-inset-right,0px));
+    width:42px;height:42px;border-radius:50%;border:1px solid rgba(148,163,184,.3);background:rgba(17,24,39,.65);
+    backdrop-filter:blur(8px);color:#F8FAFC;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+  #btnSonido:hover{border-color:#3B82F6}
+</style>
 
 <script>
 (() => {
   const musica = document.getElementById("musica");
+  const btn = document.getElementById("btnSonido");
   const VOL_NORMAL = 0.5;
   const VOL_FONDO  = 0.04;
   const esIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
                 (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  let ctx = null, gain = null, vol = VOL_NORMAL, iniciada = false;
-
+  let quiere = true;   // la persona quiere música (se apaga solo con el botón)
   musica.volume = VOL_NORMAL;
-  musica.addEventListener("error", () =>
-    console.error("No se pudo cargar la música. Revisá la ruta:", musica.src));
 
-  function setVol(v) {
-    vol = v;
-    if (gain) gain.gain.setTargetAtTime(v, ctx.currentTime, 0.3);
-    else musica.volume = v;
+  const icono = () => { btn.textContent = (!musica.paused && quiere) ? "🔊" : "🔇"; };
+  ["play", "playing", "pause"].forEach(ev => musica.addEventListener(ev, icono));
+  musica.addEventListener("error", () => console.error("No se pudo cargar:", musica.src));
+
+  // Desbloqueo con el primer gesto válido (se reintenta hasta que realmente suene)
+  const EVENTOS = ["touchend", "pointerup", "mouseup", "click", "keydown"];
+  function intentar(e) {
+    if (e && e.target && e.target.closest && e.target.closest("#btnSonido")) return;
+    if (!quiere || !musica.paused) return;
+    musica.play().catch(err => console.warn("play() bloqueado, se reintenta:", err.name));
   }
+  EVENTOS.forEach(ev => addEventListener(ev, intentar, true));
+  musica.addEventListener("playing", () =>
+    EVENTOS.forEach(ev => removeEventListener(ev, intentar, true)), { once: true });
 
-  function iniciar() {
-    if (iniciada) return;
-    iniciada = true;
-    if (esIOS && location.protocol !== "file:") {
-      try {
-        ctx = new (window.AudioContext || window.webkitAudioContext)();
-        gain = ctx.createGain();
-        gain.gain.value = vol;
-        ctx.createMediaElementSource(musica).connect(gain).connect(ctx.destination);
-        ctx.resume();
-      } catch (e) { gain = null; }
-    }
-    musica.play()
-      .then(() => console.log("Música reproduciéndose"))
-      .catch(err => { console.error("play() falló:", err); iniciada = false; });
-    if (iniciada) EVENTOS.forEach(ev => removeEventListener(ev, iniciar, true));
-  }
-
-  const EVENTOS = ["pointerdown", "pointerup", "mousedown", "touchend", "click", "keydown"];
-  EVENTOS.forEach(ev => addEventListener(ev, iniciar, true));
-
-  document.querySelectorAll("video").forEach(v => {
-    v.addEventListener("play",  () => setVol(VOL_FONDO));
-    v.addEventListener("pause", () => setVol(VOL_NORMAL));
-    v.addEventListener("ended", () => setVol(VOL_NORMAL));
+  // Botón manual
+  btn.addEventListener("click", () => {
+    if (musica.paused) { quiere = true; musica.play().catch(() => {}); }
+    else { quiere = false; musica.pause(); }
+    icono();
   });
+
+  // Videos: en iPhone se pausa la música; en el resto baja a volumen tenue
+  function alIniciarVideo() {
+    if (esIOS) musica.pause(); else musica.volume = VOL_FONDO;
+  }
+  function alTerminarVideo() {
+    if (esIOS) { if (quiere) musica.play().catch(() => {}); }
+    else musica.volume = VOL_NORMAL;
+  }
+  document.querySelectorAll("video").forEach(v => {
+    v.addEventListener("play", alIniciarVideo);
+    v.addEventListener("pause", alTerminarVideo);
+    v.addEventListener("ended", alTerminarVideo);
+  });
+
+  icono();
 })();
 </script>
 </body></html>
