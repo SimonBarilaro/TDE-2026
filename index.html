@@ -1024,5 +1024,54 @@ ensureLoop();
 window.__bikeReady=true;
 }
 </script>
+<!-- ================= MÚSICA DE FONDO ================= -->
+<audio id="musica" src="assets/Musica/audio-1.mp3" loop preload="auto"></audio>
 
+<script>
+(() => {
+  const musica = document.getElementById("musica");
+  const VOL_NORMAL = 0.5;
+  const VOL_FONDO  = 0.04;
+  const esIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let ctx = null, gain = null, vol = VOL_NORMAL, iniciada = false;
+
+  musica.volume = VOL_NORMAL;
+  musica.addEventListener("error", () =>
+    console.error("No se pudo cargar la música. Revisá la ruta:", musica.src));
+
+  function setVol(v) {
+    vol = v;
+    if (gain) gain.gain.setTargetAtTime(v, ctx.currentTime, 0.3);
+    else musica.volume = v;
+  }
+
+  function iniciar() {
+    if (iniciada) return;
+    iniciada = true;
+    if (esIOS && location.protocol !== "file:") {
+      try {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        gain = ctx.createGain();
+        gain.gain.value = vol;
+        ctx.createMediaElementSource(musica).connect(gain).connect(ctx.destination);
+        ctx.resume();
+      } catch (e) { gain = null; }
+    }
+    musica.play()
+      .then(() => console.log("Música reproduciéndose"))
+      .catch(err => { console.error("play() falló:", err); iniciada = false; });
+    if (iniciada) EVENTOS.forEach(ev => removeEventListener(ev, iniciar, true));
+  }
+
+  const EVENTOS = ["pointerdown", "pointerup", "mousedown", "touchend", "click", "keydown"];
+  EVENTOS.forEach(ev => addEventListener(ev, iniciar, true));
+
+  document.querySelectorAll("video").forEach(v => {
+    v.addEventListener("play",  () => setVol(VOL_FONDO));
+    v.addEventListener("pause", () => setVol(VOL_NORMAL));
+    v.addEventListener("ended", () => setVol(VOL_NORMAL));
+  });
+})();
+</script>
 </body></html>
