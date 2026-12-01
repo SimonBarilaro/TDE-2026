@@ -31,7 +31,7 @@
   --ease:cubic-bezier(.2,.75,.1,1);
   --pad-x:max(16px, env(safe-area-inset-left, 0px), 5vw);
   --fs-hero:clamp(2.4rem, 6.4vw, 6.6rem);
-  --fs-h2:clamp(1.8rem, 4.1vw, 4.2rem);
+  --fs-h2:clamp(1rem, 2.5vw, 2.7rem);
   --fs-lead:clamp(1rem, 1.55vw, 1.5rem);
   --fs-small:clamp(.78rem, .95vw, .95rem);
 }
@@ -79,7 +79,7 @@ body.bike-on.bike-interactive #bike:active{cursor:grabbing}
 .eyebrow .num{color:var(--blue)}
 .eyebrow::before{content:"";width:28px;height:1px;background:var(--blue)}
 h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.025em;text-wrap:balance;font-weight:600}
-h2{font-size:var(--fs-h2);line-height:1.02;max-width:20ch}
+h2{font-size:var(--fs-h2);line-height:1.02;max-width:60ch}
 .lead{font-size:var(--fs-lead);color:var(--mute);line-height:1.45;max-width:52ch;margin:clamp(12px,2vh,22px) 0 0}
 .hl-blue{color:var(--blue)} .hl-green{color:var(--green)}
 .tnum{font-variant-numeric:tabular-nums}
@@ -136,8 +136,8 @@ body.render .cover .drag-hint{display:none}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:clamp(24px,5vh,60px)}
 .pillar{border-top:1px solid var(--line);padding-top:16px}
 .pillar h3{font-size:clamp(1rem,1.4vw,1.35rem);font-weight:600;letter-spacing:-.01em}
-.pillar p{margin:6px 0 0;color:var(--mute);font-size:var(--fs-small);line-height:1.5}
-.pillar .k{font-family:var(--display);font-size:12px;color:var(--blue);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;display:block}
+.pillar p{margin:6px 0 0;color:var(--mute);font-size:var(--fs-);line-height:1.5}
+.pillar .k{font-family:var(--display);font-size:20px;color:var(--red);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;display:block}
 
 /* ---------- 3 · formula ---------- */
 .formula{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,72px);align-items:end;margin-top:clamp(24px,5vh,56px)}
@@ -165,7 +165,7 @@ body.render .cover .drag-hint{display:none}
 .feat p{margin:2px 0 0;color:var(--mute);font-size:var(--fs-small)}
 .marquee{margin-top:clamp(22px,4vh,48px);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);border-block:1px solid var(--line);padding:12px 0}
 .marquee .track{display:flex;gap:40px;width:max-content;animation:marq 36s linear infinite}
-.marquee span{font-family:var(--display);font-size:clamp(.9rem,1.2vw,1.15rem);color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:40px}
+.marquee span{font-family:var(--display);font-size:clamp(1.15rem, 1.6vw, 1.5rem);color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:40px}
 .marquee span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
 .marquee span.end{color:var(--green);font-weight:600}
 @keyframes marq{to{transform:translateX(-50%)}}
@@ -186,7 +186,7 @@ body.render .cover .drag-hint{display:none}
 .stat em{display:block;font-style:normal;color:var(--dim);font-size:var(--fs-small);margin-top:4px}
 .areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(20px,4vh,40px);align-items:center}
 .areas small{color:var(--mute);font-size:var(--fs-small);margin-right:6px}
-.quote{margin-top:clamp(18px,3.5vh,36px);font-family:var(--display);color:var(--mute);font-size:clamp(.95rem,1.3vw,1.25rem)}
+.quote{margin-top:clamp(px,3.5vh,36px);font-family:var(--display);color:var(--mute);font-size:clamp(1.8rem,3.5vw,3rem)}
 .quote b{color:var(--bone);font-weight:500}
 
 /* ---------- 5 · insight ---------- */
@@ -235,9 +235,10 @@ body.render .cover .drag-hint{display:none}
 body.render .gymnote{visibility:hidden}
 
 /* ---------- 7 · ranking ---------- */
-.rank{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.7fr);gap:clamp(16px,3vw,48px);align-items:start;margin-top:clamp(14px,3vh,34px)}
+.slide.ranking-slide{justify-content:flex-start;padding-top:clamp(84px,11vh,120px)}
+.rank{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.7fr);gap:clamp(16px,3vw,48px);align-items:start;margin-top:clamp(16px,3vh,32px)}
 .chartbox{background:rgba(13,18,30,.75);border:1px solid var(--line);border-radius:18px;padding:clamp(10px,1.4vw,22px)}
-.rankchart{width:100%;height:auto;display:block}
+.rankchart{width:100%;height:auto;display:block;max-height:max(240px,calc(78vh - 250px))}
 .rankchart .gridl{stroke:var(--line);stroke-width:1}
 .rankchart .axis{font-family:var(--display);font-size:15px;fill:var(--mute)}
 .rankchart .axis.cur{fill:var(--bone);font-weight:600}
@@ -298,6 +299,28 @@ body.render .ctrl .play{visibility:hidden}
 .guest:hover .ph img{transform:scale(1.04)}
 .guest .who b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(.98rem,1.25vw,1.2rem);letter-spacing:-.01em}
 .guest .who span{color:var(--mute);font-size:var(--fs-small)}
+/* Tarjeta que se agranda y muestra más detalle */
+.guest{position:relative;cursor:pointer;
+  transition:scale .5s var(--ease), box-shadow .5s var(--ease), border-color .3s}
+.guest .ph{position:relative}
+.guest .bio{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:clamp(10px,1.2vw,18px);
+  background:linear-gradient(180deg,rgba(11,15,25,.05) 0%,rgba(11,15,25,.94) 62%);
+  opacity:0;transform:translateY(14px);
+  transition:opacity .45s var(--ease), transform .55s var(--ease)}
+.guest .bio p{margin:0;color:var(--bone);font-size:clamp(.72rem,.95vw,.95rem);line-height:1.4}
+.guest .bio p + p{margin-top:6px;color:var(--mute)}
+
+/* Escritorio: al pasar el mouse */
+@media (hover:hover){
+  .guest:hover{scale:1.1;z-index:20;border-color:rgba(59,130,246,.6);
+    box-shadow:0 30px 70px -20px rgba(59,130,246,.45)}
+  .guest:hover .bio{opacity:1;transform:none}
+}
+/* Celular o teclado: al tocar o enfocar */
+.guest.open{scale:1.04;z-index:20;border-color:rgba(59,130,246,.6)}
+.guest.open .bio,.guest:focus-visible .bio{opacity:1;transform:none}
+
 
 /* ---------- 10 · voices ---------- */
 .voices{display:flex;justify-content:center;gap:clamp(14px,2.4vw,40px);margin-top:clamp(18px,3.5vh,36px)}
@@ -496,7 +519,7 @@ body.render .ctrl .play{visibility:hidden}
 </section>
 
 <!-- 7 · RANKING -->
-<section class="slide" data-name="ranking" aria-label="Ranking de empresas">
+<section class="slide ranking-slide" data-name="ranking" aria-label="Ranking de empresas">
   <div class="inner">
     <p class="eyebrow" data-a style="--d:0"><span class="num">05</span> La competencia en vivo</p>
     <h2 data-a style="--d:100;max-width:none">La tabla cambió <span class="hl-blue">cada trimestre.</span></h2>
@@ -593,6 +616,10 @@ body.render .ctrl .play{visibility:hidden}
         <video src="assets/video/alumno-4.mp4" poster="assets/img/poster-alumno-4.jpg" playsinline preload="metadata"></video>
         <button class="ov" aria-label="Reproducir testimonio 4"><span class="top"><span class="dur">0:18</span></span><span class="bt"><span class="pb"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span><b>Testimonio 04</b><small>Ingeniería Industrial</small></span></span></button>
       </div>
+ <div class="phone" data-a style="--d:350">
+        <video src="assets/video/alumno-5.mp4" poster="assets/img/poster-alumno-5.jpg" playsinline preload="metadata"></video>
+        <button class="ov" aria-label="Reproducir testimonio 1"><span class="top"><span class="dur">0:31</span></span><span class="bt"><span class="pb"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span><b>Testimonio 01</b><small>Ingeniería Industrial</small></span></span></button>
+      </div>
     </div>
     <p class="voices-foot" data-a style="--d:900">Tocá un video para escucharlo.</p>
   </div>
@@ -601,7 +628,7 @@ body.render .ctrl .play{visibility:hidden}
 <!-- 11 · CIERRE -->
 <section class="slide closing" data-name="cierre" data-bike="end" aria-label="Cierre">
   <div class="inner">
-    <p class="eyebrow" data-a style="--d:0;justify-content:center">Materia electiva · 5° año · Ingeniería Industrial</p>
+    <p class="eyebrow" data-a style="--d:0;justify-content:center">Materia electiva · Ingeniería Industrial</p>
     <h2 data-a style="--d:150">La próxima empresa <span class="hl-green">la dirigís vos.</span></h2>
     <p class="lead" data-a style="--d:450">Toma de Decisiones Estratégicas. 14 clases, un simulador global y decisiones que importan.</p>
     <div class="cta" data-a style="--d:700"><span class="go">Elegí Toma de Decisiones Estratégicas</span><span class="sec">Ninguna empresa quebró. Todavía.</span></div>
@@ -668,7 +695,7 @@ const clearLater = () => { timers.forEach(clearTimeout); timers.clear(); };
   const box = $("#classes");
   for(let i=1;i<=14;i++){ const d=document.createElement("div"); d.className="cls"; d.style.setProperty("--d", i*55); d.innerHTML=`<span>${String(i).padStart(2,"0")}</span>`; box.appendChild(d); }
   const words = ["Cuellos de botella inesperados","La presión de la competencia","Capacidad versus demanda","Conflictos internos","Escasez de recursos","Decisiones con información incompleta","Las consecuencias de equivocarse"];
-  const html = [...words.map(w=>`<span>${w}</span>`), `<span class="end">Expuestos a las contingencias cotidianas y a la realidad operativa de una organización, con la exigencia de tomar decisiones.</span>`].join("");
+  const html = [...words.map(w=>`<span>${w}</span>`), `<span class="end">Expuestos a la realidad operativa diaria con exigencia de decidir.</span>`].join("");
   $("#marq").innerHTML = html + html;
 })();
 
